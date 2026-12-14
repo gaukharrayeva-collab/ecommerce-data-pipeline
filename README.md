@@ -1,90 +1,83 @@
-# E-commerce Data Engineering Pipeline
+# E-commerce Data Pipeline
 
-## Project Overview
+## 1. Описание проекта
 
-An automated end-to-end ETL pipeline for processing e-commerce sales data, performing data quality checks, and loading structured data into PostgreSQL.
+Данный проект представляет собой автоматизированный конвейер обработки данных интернет-магазина.
 
-The project demonstrates practical Data Engineering skills, including data processing, database management, containerization, and workflow orchestration.
+Основная цель проекта — извлечение, обработка, проверка качества и загрузка данных в базу данных PostgreSQL с последующим анализом.
 
-## Technology Stack
+## 2. Используемые технологии
 
-- Python
-- Pandas
-- PostgreSQL
-- SQL
-- SQLAlchemy
-- Docker
-- Docker Compose
-- Apache Airflow
-- Git & GitHub
+- Python — обработка данных.
+- Pandas — преобразование и анализ данных.
+- PostgreSQL — хранение данных.
+- SQL — выполнение аналитических запросов.
+- Docker — контейнеризация приложения.
+- Docker Compose — управление контейнерами.
+- Apache Airflow — автоматизация процессов обработки данных.
 
-## Pipeline Architecture
+## 3. Принцип работы программы
 
-```mermaid
-flowchart TD
-    A[Raw CSV Data] --> B[Python ETL]
-    B --> C[Data Cleaning and Transformation]
-    C --> D[Data Quality Tests]
-    D --> E[PostgreSQL Database]
-    E --> F[SQL Analytics]
-    G[Apache Airflow] -.-> B
-    G -.-> D
-    G -.-> E
-```
+1. Загрузка исходных данных из CSV-файла.
+2. Очистка и преобразование данных.
+3. Проверка качества данных.
+4. Загрузка обработанных данных в PostgreSQL.
+5. Анализ данных с помощью SQL-запросов.
 
-## Key Features
+## 4. Инструкция по запуску проекта
 
-- Automated data extraction and transformation
-- Missing value and duplicate removal
-- Data quality validation
-- PostgreSQL database integration
-- SQL-based business analytics
-- Docker containerization
-- Apache Airflow workflow orchestration
-- Environment-based database configuration
+### Шаг 1. Подготовка
 
-## Data Quality Checks
+Для запуска проекта необходимо установить Docker Desktop и открыть папку проекта ecommerce-data-pipeline в Visual Studio Code.
 
-- Dataset is not empty
-- No missing values
-- No duplicate orders
-- Valid quantities
-- Valid prices
-- Correct total price calculations
+### Шаг 2. Запуск контейнеров
 
-## Business Analytics Results
+Открыть терминал в Visual Studio Code и выполнить команду:
 
-| Metric | Result |
-|---|---:|
-| Total orders | 8 |
-| Total revenue | 1,681,000 KZT |
-| Average order value | 210,125 KZT |
-| Top-performing city | Almaty |
-| Almaty revenue | 1,010,000 KZT |
+`docker compose up -d --build airflow`
 
-## Project Structure
+### Шаг 3. Проверка состояния контейнеров
 
-```text
-ecommerce-data-pipeline/
-├── dags/
-├── data/
-│   ├── raw/
-│   └── processed/
-├── sql/
-├── src/
-├── tests/
-├── Dockerfile
-├── Dockerfile.airflow
-├── docker-compose.yml
-├── requirements.txt
-├── run_pipeline.py
-└── README.md
-```
+Выполнить команду:
 
-## Project Status
+`docker compose ps`
 
-Completed educational Data Engineering project using a sample e-commerce dataset.
+### Шаг 4. Открытие Apache Airflow
 
-## Author
+Перейти в браузере по адресу:
 
-Gaukhar Rayeva — Aspiring Data Engineer.
+http://localhost:8080
+
+Ввести имя пользователя и пароль Apache Airflow.
+
+### Шаг 5. Запуск обработки данных
+
+Найти DAG ecommerce_data_pipeline, активировать его и нажать кнопку Trigger DAG.
+
+### Шаг 6. Проверка результата
+
+Перейти во вкладку Graph и проверить успешное выполнение следующих задач:
+
+- extract_transform — извлечение и преобразование данных.
+- data_quality — проверка качества данных.
+- load_to_postgres — загрузка данных в PostgreSQL.
+
+При успешном выполнении все задачи будут отмечены зелёным цветом.
+
+Автоматический запуск конвейера осуществляется ежедневно.
+
+## 5. Результаты анализа данных
+
+- Общее количество заказов: 8.
+- Общая выручка: 1 681 000 тенге.
+- Средняя стоимость заказа: 210 125 тенге.
+
+## 6. Остановка программы
+
+Для остановки контейнеров необходимо выполнить команду:
+
+`docker compose down`
+
+## 7. Заключение
+
+В результате выполнения проекта был разработан автоматизированный конвейер обработки данных интернет-магазина. Проект демонстрирует практическое применение технологий обработки, хранения, анализа данных и автоматизации ETL-процессов.
