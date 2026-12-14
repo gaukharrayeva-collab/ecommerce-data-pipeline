@@ -1,0 +1,13 @@
+venv/
+.env
+__pycache__/
+*.pyc
+.vscode/
+logs/
+*.log
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+*simple_auth_manager_passwords*.json

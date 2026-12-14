@@ -1,0 +1,9 @@
+order_id,order_date,customer_id,product,quantity,unit_price,city,total_price
+1001,2026-01-05,501,Laptop,2,450000,Almaty,900000
+1002,2026-01-06,502,Mouse,3,5000,Astana,15000
+1003,2026-01-07,503,Keyboard,2,12000,Shymkent,24000
+1004,2026-01-08,501,Monitor,1,85000,Almaty,85000
+1005,2026-01-09,504,Laptop,1,450000,Astana,450000
+1006,2026-01-10,505,Mouse,5,5000,Almaty,25000
+1007,2026-01-11,506,Keyboard,1,12000,Karaganda,12000
+1008,2026-01-12,507,Monitor,2,85000,Shymkent,170000
