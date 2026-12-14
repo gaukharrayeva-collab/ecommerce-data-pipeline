@@ -1,13 +1,12 @@
-
-# E-commerce Data Pipeline
+# E-commerce Data Engineering Pipeline
 
 ## Project Overview
 
-An automated end-to-end ETL pipeline for processing
-e-commerce sales data using Python, PostgreSQL,
-Docker and Apache Airflow.
+An automated end-to-end ETL pipeline for processing e-commerce sales data, performing data quality checks, and loading structured data into PostgreSQL.
 
-## Technologies
+The project demonstrates practical Data Engineering skills, including data processing, database management, containerization, and workflow orchestration.
+
+## Technology Stack
 
 - Python
 - Pandas
@@ -17,43 +16,75 @@ Docker and Apache Airflow.
 - Docker
 - Docker Compose
 - Apache Airflow
+- Git & GitHub
 
-## Pipeline Workflow
+## Pipeline Architecture
 
-1. Extract raw sales data from CSV.
-2. Clean and transform data using Pandas.
-3. Calculate total sales prices.
-4. Perform six data quality checks.
-5. Load processed data into PostgreSQL.
-6. Analyze sales using SQL queries.
-7. Automate the workflow with Apache Airflow.
+```mermaid
+flowchart TD
+    A[Raw CSV Data] --> B[Python ETL]
+    B --> C[Data Cleaning and Transformation]
+    C --> D[Data Quality Tests]
+    D --> E[PostgreSQL Database]
+    E --> F[SQL Analytics]
+    G[Apache Airflow] -.-> B
+    G -.-> D
+    G -.-> E
+```
+
+## Key Features
+
+- Automated data extraction and transformation
+- Missing value and duplicate removal
+- Data quality validation
+- PostgreSQL database integration
+- SQL-based business analytics
+- Docker containerization
+- Apache Airflow workflow orchestration
+- Environment-based database configuration
 
 ## Data Quality Checks
 
-- Non-empty dataset
+- Dataset is not empty
 - No missing values
 - No duplicate orders
 - Valid quantities
 - Valid prices
-- Correct total prices
+- Correct total price calculations
 
-## Project Results
+## Business Analytics Results
 
-- Total orders: 8
-- Total revenue: 1,681,000 KZT
-- Average order value: 210,125 KZT
-- Cities analyzed: 4
+| Metric | Result |
+|---|---:|
+| Total orders | 8 |
+| Total revenue | 1,681,000 KZT |
+| Average order value | 210,125 KZT |
+| Top-performing city | Almaty |
+| Almaty revenue | 1,010,000 KZT |
 
-## Architecture
+## Project Structure
 
-Raw CSV -> Python ETL -> Data Quality
--> PostgreSQL -> SQL Analytics
+```text
+ecommerce-data-pipeline/
+├── dags/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── sql/
+├── src/
+├── tests/
+├── Dockerfile
+├── Dockerfile.airflow
+├── docker-compose.yml
+├── requirements.txt
+├── run_pipeline.py
+└── README.md
+```
 
-Apache Airflow orchestrates the ETL workflow.
+## Project Status
 
-## Project Purpose
+Completed educational Data Engineering project using a sample e-commerce dataset.
 
-This educational project demonstrates practical
-Data Engineering skills, including ETL development,
-data validation, database integration,
-containerization and workflow orchestration.
+## Author
+
+Gaukhar Rayeva — Aspiring Data Engineer.
