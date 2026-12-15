@@ -50,6 +50,7 @@ services:
       - ./src:/opt/project/src
       - ./data:/opt/project/data
       - ./tests:/opt/project/tests
+      - ./reports:/opt/project/reports
     depends_on:
       postgres:
         condition: service_healthy

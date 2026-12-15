@@ -11,3 +11,58 @@ logs/
 *.sqlite
 *.sqlite3
 *simple_auth_manager_passwords*.json
+
+# Confidential data
+.env
+.env.*
+!.env.example
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Logs
+logs/
+*.log
+
+# Database backups
+*.dump
+*.backup
+
+# Python backup files
+*_backup.py
+*_buckup.py
+
+# Temporary Excel files
+~$*.xlsx
+
+# VS Code
+.vscode/
+
+# Testing cache
+.pytest_cache/
+# Environment and passwords
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Database backups
+*.dump
+*.bak
+*.backup
+
+# Logs
+logs/
+*.log
+
+# Excel backups
+sales_before_sync*.xlsx
